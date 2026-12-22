@@ -1,6 +1,6 @@
 # Dev Patel
 
-**Backend systems and applied AI** · [Portfolio](https://portfolio-seven-virid-97.vercel.app) · [LinkedIn](https://www.linkedin.com/in/devpatel122003)
+**Backend systems and applied AI** · [Portfolio](https://devpatel122003.com) · [LinkedIn](https://www.linkedin.com/in/devpatel122003)
 
 I build software around questions I can test. What survives a power loss? Can a worker retry a job without repeating a payment? When should a search system decline to answer?
 
