@@ -384,7 +384,9 @@ def main():
         "footer.svg": footer(),
     }
     for slug, title in [("about", "C:\\DEV\\ABOUT"), ("projects", "C:\\DEV\\PROJECTS"),
-                        ("experience", "C:\\DEV\\EXPERIENCE"), ("contact", "C:\\DEV\\CONTACT")]:
+                        ("experience", "C:\\DEV\\EXPERIENCE"), ("contact", "C:\\DEV\\CONTACT"),
+                        ("archive", "C:\\DEV\\PROJECTS\\ARCHIVE"), ("education", "C:\\DEV\\EDUCATION"),
+                        ("papers", "C:\\DEV\\PAPERS")]:
         files[f"bar-{slug}.svg"] = section(title)
     for p in PROJECTS:
         files[f"card-{p[0].lower()}.svg"] = card(*p)
