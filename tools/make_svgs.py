@@ -255,6 +255,53 @@ def card(name, year, stack, pitch, result):
     return svg(W, H, f"{name}: {pitch} Result: {result}", "".join(b), ["px", "pxb", "vt"])
 
 
+# Narrow version of each card for phones. The README swaps it in with
+# <picture><source media="(max-width: 600px)">, so at half the screen width
+# the text still renders at about 12-16 px instead of 6 px.
+M_W = 220
+
+
+def card_mobile_layout(name, stack, pitch, result):
+    pitch_lines = wrap("px", pitch, 15, M_W - 24)
+    result_lines = wrap("vt", "▸ " + result, 20, M_W - 24)
+    stack_lines = wrap("vt", stack, 18, M_W - 24)
+    return stack_lines, pitch_lines, result_lines
+
+
+def card_mobile_height():
+    tallest = 0
+    for name, _year, stack, pitch, result in PROJECTS:
+        st, pl, rl = card_mobile_layout(name, stack, pitch, result)
+        tallest = max(tallest, 62 + 20 * len(st) + 10 + 20 * len(pl) + 14 + 20 * len(rl))
+    return tallest + 12
+
+
+def card_mobile(name, year, stack, pitch, result, H):
+    W = M_W
+    st, pl, rl = card_mobile_layout(name, stack, pitch, result)
+    b = [f'<rect width="{W}" height="{H}" fill="{PANEL}"/>',
+         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" fill="none" stroke="{LINE}" stroke-width="2"/>',
+         f'<rect x="1" y="1" width="{W - 2}" height="4" fill="{BLUE}"/>']
+    rows = icon_rows(name)
+    sc = max(2, 36 // len(rows[0]))
+    b.append(pixels(rows, 12, 14, sc))
+    b.append(t(12 + len(rows[0]) * sc + 8, 40, name, "pxb", 20, BLUE_LT))
+    y = 70
+    for line in st:
+        b.append(t(12, y, line, "vt", 18, MUTED))
+        y += 20
+    y += 10
+    for line in pl:
+        b.append(t(12, y, line, "px", 15, TEXT))
+        y += 20
+    ry = H - 12 - 20 * (len(rl) - 1)
+    b.append(f'<rect x="12" y="{ry - 24}" width="{W - 24}" height="1" fill="{LINE}"/>')
+    for line in rl:
+        b.append(t(12, ry, line, "vt", 20, AMBER))
+        ry += 20
+    return svg(W, H, f"{name}: {pitch} Result: {result}", "".join(b), ["px", "pxb", "vt"])
+
+
 # ---- 4. how I work: the site's terminal ---------------------------------------
 def terminal():
     W, H = 880, 270
@@ -341,6 +388,9 @@ def main():
         files[f"bar-{slug}.svg"] = section(title)
     for p in PROJECTS:
         files[f"card-{p[0].lower()}.svg"] = card(*p)
+    mh = card_mobile_height()
+    for p in PROJECTS:
+        files[f"card-{p[0].lower()}-mobile.svg"] = card_mobile(*p, mh)
     for name, body in files.items():
         (OUT / name).write_text(body)
         print(f"{name:22s} {len(body) / 1024:6.1f} KB")
